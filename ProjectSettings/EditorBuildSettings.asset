@@ -7,13 +7,7 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
-    guid: 76a8942d984667d4a83e30e68483c72f
-  - enabled: 1
-    path: Assets/Scenes/LastEcho.unity
-    guid: 35ed6a3ef22419f458e3346710f2d15e
-  - enabled: 1
-    path: Assets/Scenes/JctHome.unity
-    guid: b1ebf4413a30b5b43b52532f37bf8950
+    guid: 1caedfe0cbd2640469acd8ddb63d5ef5
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 99f9c9493070a9d4c979a8fec7c5a8d3, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
