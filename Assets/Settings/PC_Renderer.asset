@@ -26,9 +26,7 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 7200000, guid: b9a23f869c4fd45f19c5ada54dd82176, type: 3}
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
-  - {fileID: 4259769079819202031}
-  - {fileID: 5934320963247015803}
-  m_RendererFeatureMap: ad6b866f10d7b46cefedd0ab68bd1d3b7b077e8579f15a52l
+  m_RendererFeatureMap: ad6b866f10d7b46cl
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
   m_PrepassLayerMask:
@@ -43,6 +41,8 @@ MonoBehaviour:
   m_DefaultStencilState:
     overrideStencilState: 0
     stencilReference: 1
+    stencilReadMask: 15
+    stencilWriteMask: 15
     stencilCompareFunction: 3
     passOperation: 2
     failOperation: 0
@@ -53,37 +53,10 @@ MonoBehaviour:
   m_CopyDepthMode: 0
   m_DepthAttachmentFormat: 0
   m_DepthTextureFormat: 0
+  m_ShadowmapStencil: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
   m_TileOnlyMode: 0
---- !u!114 &4259769079819202031
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9be655a93cf88c442b92a84c6f63feec, type: 3}
-  m_Name: Camcorder Sensor
-  m_EditorClassIdentifier: Assembly-CSharp::DayOfDream.Horror.CamcorderRenderFeature
-  m_Active: 1
-  shader: {fileID: 4800000, guid: 77b13f107f5cc6744a56dca11f66ce8a, type: 3}
---- !u!114 &5934320963247015803
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c0df7a5c7e07ca4f8e8bbed7e763f7d, type: 3}
-  m_Name: Waking Vision
-  m_EditorClassIdentifier: Assembly-CSharp::DayOfDream.Horror.ConsciousnessRenderFeature
-  m_Active: 1
-  shader: {fileID: 4800000, guid: 3fff6c91b8e069943a59a6523be06e6f, type: 3}
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -110,3 +83,13 @@ MonoBehaviour:
     BlurQuality: 0
     Falloff: 100
     SampleCount: -1
+    Mode: 0
+    GTAOMinimumRadiusInPixels: 40
+    UseComputeShader: 0
+    GTAOTemporalFilterEnabled: 0
+    GTAOGhostingMitigation: 0.5
+    GTAOHistoryLength: 0.9
+    GTAODirectionCount: 2
+    GTAOStepCount: 4
+    GTAOSpatialFilter: 0
+    GTAODepthSampling: 0

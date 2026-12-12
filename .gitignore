@@ -112,3 +112,12 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+/output/chapter_expansion/build/
+/output/level_rebuild/baseline/
+/output/level_rebuild/build/
+/SourceArt/LevelRebuild/*.blend1
+
+# 本地性能采样与 Python 缓存，保留 Docs 中的验收记录。
+/[Pp]rofilerCaptures/
+__pycache__/
+*.pyc
