@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
 using Unity.AI.Navigation;
 
 public class ArchiveEscape : MonoBehaviour
@@ -23,6 +22,7 @@ public class ArchiveEscape : MonoBehaviour
     readonly Vector3[] route = { new(6,0,4), new(6,0,-5), new(-6,0,-4.7f), new(-6,0,4), new(0,0,6) };
     int waypoint, count;
     float yaw, pitch, gait, charge, pursuit, investigate, timer, stride, playerStep;
+    Vector3 captureStart;
     bool night;
     string motion;
     Renderer target;
@@ -86,6 +86,7 @@ public class ArchiveEscape : MonoBehaviour
     void SetNight(bool enabled)
     {
         night = infrared.enabled = enabled;
+        infrared.intensity = 13;
         lens.weight = enabled ? 1 : 0;
     }
 
@@ -136,8 +137,8 @@ public class ArchiveEscape : MonoBehaviour
         player.Move((Quaternion.Euler(0,yaw,0)*input*speed - Vector3.up*2)*dt);
         gait += input.magnitude*speed*dt*4;
         var cam = view.transform;
-        float height = Mathf.Lerp(cam.localPosition.y,crouch ? 1 : 1.57f,12*dt);
-        cam.localPosition = Vector3.up*(height + input.magnitude*.008f*Mathf.Sin(gait));
+        float height = (crouch ? 1 : 1.57f) + input.magnitude*.024f*Mathf.Sin(gait);
+        cam.localPosition = Vector3.up*Mathf.Lerp(cam.localPosition.y,height,14*dt);
         cam.localRotation = Quaternion.Euler(pitch,yaw,0);
         if (input.sqrMagnitude > 0 && (playerStep -= dt*speed) <= 0)
         {
@@ -191,11 +192,13 @@ public class ArchiveEscape : MonoBehaviour
         float dt = Time.deltaTime;
         Vector3 d = player.transform.position-anon.transform.position;
         float distance = d.magnitude;
+        if (night) infrared.intensity = Mathf.Clamp(distance*distance,1.2f,13);
         bool clear = !Physics.Linecast(anon.transform.position+Vector3.up*1.5f,view.transform.position,1 << 0);
         bool sees = clear && distance < 10 && (distance < 2.1f || Vector3.Dot(d.normalized,anon.transform.forward) > .48f);
         if (clear && distance < 1.04f)
         {
             SetPhase(Phase.Caught);
+            captureStart = view.transform.position;
             timer = 0;
             anon.transform.forward = Vector3.ProjectOnPlane(d,Vector3.up).normalized;
             Animate("Capture");
@@ -228,11 +231,14 @@ public class ArchiveEscape : MonoBehaviour
     {
         timer += Time.deltaTime;
         var cam = view.transform;
-        var face = anon.transform.position+Vector3.up*1.55f;
-        float reach = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.32f,1.34f,timer));
+        var face = anon.transform.position+Vector3.up*1.51f;
+        float reach = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.15f,.88f,timer));
+        float pull = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.91f,1.62f,timer));
+        cam.position = Vector3.Lerp(captureStart,face+anon.transform.forward*.82f-Vector3.up*.09f,reach);
+        infrared.intensity = .65f;
         cam.rotation = Quaternion.Slerp(cam.rotation,Quaternion.LookRotation(face-cam.position) *
-            Quaternion.Euler(7*reach,0,-24*reach),Time.deltaTime*14);
-        view.fieldOfView = 70-29*reach;
+            Quaternion.Euler(8*reach,0,-38*pull),Time.deltaTime*14);
+        view.fieldOfView = 70-25*pull;
         if (timer > 1.68f) SetPhase(Phase.Lost);
     }
 
